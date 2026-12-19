@@ -137,57 +137,56 @@ public class MainActivity extends Activity {
         String people = value(peopleInput, "রহিম চাচা, করিম, দোকানদার");
         String place = value(placeInput, "গ্রামের চায়ের দোকান");
         String[] cast = people.split("[,،]");
-        String hero = cast.length > 0 ? cast[0].trim() : "রহিম চাচা";
-        String friend = cast.length > 1 ? cast[1].trim() : "করিম";
-        String shopkeeper = cast.length > 2 ? cast[2].trim() : "দোকানদার";
-        String[] openings = {
-            "আজ থেকে আমি " + topic + " একদম নতুন নিয়মে চালু করব!",
+        String hero = cast.length > 0 && !cast[0].trim().isEmpty() ? cast[0].trim() : "রহিম চাচা";
+        String friend = cast.length > 1 && !cast[1].trim().isEmpty() ? cast[1].trim() : "করিম";
+        String helper = cast.length > 2 && !cast[2].trim().isEmpty() ? cast[2].trim() : "দোকানদার";
+        Random random = new Random();
+        String[] hooks = {
+            "আজ থেকে " + topic + " নিয়ে আমার নতুন পরিকল্পনা—দেখো কী হয়!",
             "শুনেছি " + topic + " করলে নাকি রাতারাতি নাম হয়ে যায়!",
-            "আমি " + topic + " নিয়ে এমন বুদ্ধি করেছি, গুগলও অবাক হবে!"
+            "আমি " + topic + " নিয়ে এমন বুদ্ধি করেছি, সবাই অবাক হয়ে যাবে!"
         };
-        String[] misunderstandings = {
-            friend + " কথাটাকে ভুল বুঝে এমন কাজ করে বসে যে সবাই থমকে যায়।",
+        String[] mixups = {
+            friend + " কথাটা ভুল বুঝে এমন কাজ করে বসে যে সবাই থমকে যায়।",
             friend + " খুব সিরিয়াস হয়ে ভুল সমাধান দেয়, আর তাতেই হাসির পরিস্থিতি তৈরি হয়।",
-            shopkeeper + " নিজের অভিজ্ঞতা দেখাতে গিয়ে বিষয়টাকে আরও গুলিয়ে ফেলে।"
+            helper + " সাহায্য করতে এসে বিষয়টাকে আরও গুলিয়ে ফেলে।"
         };
         String[] endings = {
-            hero + " গম্ভীর মুখে বলে: “এই জন্যই বলি, আগে বুঝে নে—তারপর জ্ঞান দে!”",
-            friend + " বলে: “সমস্যা ছোট ছিল, তোমাদের বুদ্ধিতে এখন মহল্লার মিটিং লাগবে!”",
-            shopkeeper + " বিল ধরিয়ে বলে: “হাসাহাসি শেষ? এবার চায়ের দামটা দিয়ে যান!”"
+            hero + " গম্ভীর মুখে বলে: “আগে বুঝে নে—তারপর জ্ঞান দে!”",
+            friend + " বলে: “সমস্যা ছোট ছিল, তোমাদের বুদ্ধিতে এখন মিটিং লাগবে!”",
+            helper + " বিল ধরিয়ে বলে: “হাসাহাসি শেষ? এবার পাওনাটা দিয়ে যান!”"
         };
-        Random r = new Random();
-        String ending = endings[r.nextInt(endings.length)];
 
         StringBuilder s = new StringBuilder();
-        s.append("🎬 শিরোনাম: ").append(topic).append("\n");
-        s.append("📍 লোকেশন: ").append(place).append("\n");
-        s.append("👥 চরিত্র: ").append(people).append("\n");
-        s.append("⏱️ দৈর্ঘ্য: ৪৫–৬০ সেকেন্ড\n\n");
-        s.append("🎭 দৃশ্য ১ — হুক (০–৫ সেকেন্ড)\n");
-        s.append("ক্যামেরা: ").append(place).append("। সবাই স্বাভাবিকভাবে কথা বলছে।\n");
-        s.append("রহিম চাচা: “শোন, আজকে এমন একটা বুদ্ধি বের করেছি—পুরো গ্রামের কাজে লাগবে!”\n");
-        s.append("করিম: “চাচা, গতবারও এমন বলেছিলেন। শেষে নিজের স্যান্ডেল নিজেই খুঁজে পাননি!”\n\n");
-        s.append("😂 দৃশ্য ২ — ভুল বোঝাবুঝি (৫–২৫ সেকেন্ড)\n");
-        s.append("বিষয়: ").append(topic).append("।\n");
-        s.append("• ").append(beats[0]).append("\n");
-        s.append("• ").append(beats[1]).append("\n");
-        s.append("রহিম চাচা: “আমি যা বলেছি, সেটাই ঠিক—আমার কথার আবার ব্যাখ্যা কী?”\n");
-        s.append("করিম: “চাচা, কথার ব্যাখ্যা না থাকলে আপনার কথাই তো বিপদ!”\n\n");
-        s.append("🤣 দৃশ্য ৩ — কমেডির মোড় (২৫–৪৫ সেকেন্ড)\n");
-        s.append("• ").append(beats[2]).append("\n");
-        s.append("দোকানদার: “আপনাদের আলোচনা শুনে মনে হচ্ছে চা ঠান্ডা, কিন্তু মাথা গরম!”\n\n");
-        s.append("💥 শেষ পাঞ্চলাইন (৪৫–৬০ সেকেন্ড)\n");
-        s.append(ending).append("\n\n");
-        s.append("🎥 শটলিস্ট\n");
-        s.append("১) লোকেশনের ২ সেকেন্ডের establishing shot।\n");
-        s.append("২) সংলাপের সময় medium shot; punchline-এ reaction close-up।\n");
-        s.append("৩) শেষ লাইনের পর ১ সেকেন্ড নীরব reaction ও কাট।\n");
-        s.append("৪) পরিষ্কার বাংলা সাবটাইটেল; ব্যাকগ্রাউন্ড মিউজিক সংলাপের চেয়ে কম।\n\n");
-        s.append("📝 ফেসবুক ক্যাপশন\n");
-        s.append("গ্রামের আড্ডায় বুদ্ধির অভাব নেই—শুধু মাঝে মাঝে বুদ্ধিটা ভুল জায়গায় লাগে! 😂\n");
-        s.append("তোমাদের এলাকায় এমন কে আছে? কমেন্টে নাম না বলে ইশারা দাও!\n\n");
-        s.append("#হাসিরদুনিয়া #গ্রামবাংলারকমেডি #বাংলাকমেডি #FunnyReels #VillageComedy\n\n");
-        s.append("📌 পোস্ট করার আগে: সংলাপ নিজের মতো করে বলো, বাস্তব ব্যক্তিকে অপমান কোরো না, ভিডিওতে ব্যবহৃত গান/ক্লিপের অধিকার নিশ্চিত করো।");
+        s.append("🎬 শিরোনাম: ").append(topic).append("\\n");
+        s.append("📍 লোকেশন: ").append(place).append("\\n");
+        s.append("👥 চরিত্র: ").append(people).append("\\n");
+        s.append("⏱️ দৈর্ঘ্য: ৪৫–৬০ সেকেন্ড\\n\\n");
+        s.append("🎭 দৃশ্য ১ — হুক (০–৫ সেকেন্ড)\\n");
+        s.append("ক্যামেরা: ").append(place).append("। পরিবেশের স্বাভাবিক শব্দ থাকবে।\\n");
+        s.append(hero).append(": “").append(hooks[random.nextInt(hooks.length)]).append("”\\n");
+        s.append(friend).append(": “আগে নিজের কাজটা ঠিকমতো করো, তারপর গ্রামের উন্নতি কোরো!”\\n\\n");
+        s.append("😂 দৃশ্য ২ — ভুল বোঝাবুঝি (৫–২৫ সেকেন্ড)\\n");
+        s.append("বিষয়: ").append(topic).append("।\\n");
+        s.append("• ").append(hero).append(" বিষয়টি নিয়ে অতিরিক্ত আত্মবিশ্বাস দেখায়।\\n");
+        s.append("• ").append(mixups[random.nextInt(mixups.length)]).append("\\n");
+        s.append(hero).append(": “আমি যা বলেছি, সেটাই ঠিক—আমার কথার আবার ব্যাখ্যা কী?”\\n");
+        s.append(friend).append(": “ব্যাখ্যা না থাকলে আপনার কথাই তো বিপদ!”\\n\\n");
+        s.append("🤣 দৃশ্য ৩ — কমেডির মোড় (২৫–৪৫ সেকেন্ড)\\n");
+        s.append(helper).append(": “আপনাদের আলোচনা শুনে মনে হচ্ছে চা ঠান্ডা, কিন্তু মাথা গরম!”\\n");
+        s.append("ক্যামেরা: অন্য চরিত্রদের মুখের reaction দ্রুত কাটে।\\n\\n");
+        s.append("💥 শেষ পাঞ্চলাইন (৪৫–৬০ সেকেন্ড)\\n");
+        s.append(endings[random.nextInt(endings.length)]).append("\\n\\n");
+        s.append("🎥 শটলিস্ট\\n");
+        s.append("১) লোকেশনের ২ সেকেন্ডের establishing shot।\\n");
+        s.append("২) সংলাপের সময় medium shot; punchline-এ reaction close-up।\\n");
+        s.append("৩) শেষ লাইনের পর ১ সেকেন্ড নীরব reaction ও কাট।\\n");
+        s.append("৪) পরিষ্কার বাংলা সাবটাইটেল; ব্যাকগ্রাউন্ড মিউজিক সংলাপের চেয়ে কম।\\n\\n");
+        s.append("📝 ফেসবুক ক্যাপশন\\n");
+        s.append(topic).append(" নিয়ে গ্রামের আড্ডায় আজ যা হলো, হাসি থামানো মুশকিল! 😂\\n");
+        s.append("তোমাদের এলাকায় এমন কে আছে? কমেন্টে জানাও!\\n\\n");
+        s.append("#হাসিরদুনিয়া #গ্রামবাংলারকমেডি #বাংলাকমেডি #FunnyReels #VillageComedy\\n\\n");
+        s.append("📌 পোস্ট করার আগে: সংলাপ নিজের মতো করে বলো, কাউকে অপমান কোরো না, ব্যবহৃত গান/ক্লিপের অধিকার নিশ্চিত করো।");
 
         latestDraft = s.toString();
         output.setText(latestDraft);
