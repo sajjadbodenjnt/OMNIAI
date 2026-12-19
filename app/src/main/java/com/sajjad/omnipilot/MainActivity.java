@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
         };
 
         StringBuilder s = new StringBuilder();
-        s.append("🎬 শিরোনাম: ").append(topic).append("\\n");
+        s.append("🎬 শিরোনাম: ").append(topic).append("\n");
         s.append("📍 লোকেশন: ").append(place).append("\\n");
         s.append("👥 চরিত্র: ").append(people).append("\\n");
         s.append("⏱️ দৈর্ঘ্য: ৪৫–৬০ সেকেন্ড\\n\\n");
