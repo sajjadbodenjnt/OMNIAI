@@ -9,6 +9,13 @@ A native Android Bengali comedy content studio, developed on the `omnipilot-brow
 - Quick links to official ChatGPT, Facebook, and Meta Business Suite websites.
 - Dark Android UI; no Facebook credentials or tokens are collected.
 
+## Agent foundation added
+- Java tool registry and bounded execution entry point with an explicit human approval interface.
+- Architecture and security checklists for model, browser, and Meta adapters.
+- Unknown tools are rejected; approval is required for tools marked consequential.
+
+These are integration foundations only. No GPT provider, browser runtime, Meta OAuth, or automatic Page publishing is connected yet.
+
 ## Honest capability notes
 The current content builder uses local templates. It is **not ChatGPT**, does not access ChatGPT's internal systems, and does not publish to Facebook automatically. Opening the official website is only a shortcut. No unlimited or free ChatGPT API access is claimed.
 
